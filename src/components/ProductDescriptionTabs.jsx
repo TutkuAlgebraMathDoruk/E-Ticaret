@@ -1,22 +1,10 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
-import y21 from "../assets/y21.png";
 
-const listGroupOne = [
-  "the quick fox jumps over the lazy dog",
-  "the quick fox jumps over the lazy dog",
-  "the quick fox jumps over the lazy dog",
-  "the quick fox jumps over the lazy dog",
-];
-
-const listGroupTwo = [
-  "the quick fox jumps over the lazy dog",
-  "the quick fox jumps over the lazy dog",
-  "the quick fox jumps over the lazy dog",
-];
-
-export default function ProductDescriptionTabs() {
+export default function ProductDescriptionTabs({ detailSection, reviewsCount = 0 }) {
   const [activeTab, setActiveTab] = useState("description");
+
+  if (!detailSection) return null;
 
   return (
     /* 1440x572 px kapsayıcı: max-w-[90rem] (1440px) ve lg:min-h-[35.75rem] (572px) */
@@ -58,20 +46,19 @@ export default function ProductDescriptionTabs() {
             }`}
           >
             <span>Reviews</span>
-            <span className="text-[#23856D]">(0)</span>
+            <span className="text-[#23856D]">({reviewsCount})</span>
           </button>
         </div>
       </div>
 
-      {/* Alt İçerik: 3 Sütunlu Flexbox Yapısı (Görsel + Metin Paragrafları + Ok İkonlu Listeler) */}
+      {/* Alt İçerik: 3 Sütunlu Flexbox Yapısı */}
       <div className="w-full max-w-7xl mx-auto px-6 py-10 lg:py-12">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8">
-          
-          {/* 1. Sütun: Sol Görsel (y21.png ve arkasındaki hafif gri gölge katmanı) */}
+          {/* 1. Sütun: Sol Görsel (data dosyasından gelen y21.png) */}
           <div className="w-full sm:w-[21rem] shrink-0 mx-auto lg:mx-0">
             <div className="relative rounded-[0.375rem] bg-[#C4C4C4]/20 pr-3 pb-3">
               <img
-                src={y21}
+                src={detailSection.image}
                 alt="Interior Room Detail"
                 className="w-full h-[23.25rem] object-cover rounded-[0.375rem]"
               />
@@ -81,26 +68,14 @@ export default function ProductDescriptionTabs() {
           {/* 2. Sütun: Orta Açıklama Paragrafları */}
           <div className="flex-1 max-w-[21rem] flex flex-col gap-5">
             <h2 className="text-2xl font-bold text-[#252B42] tracking-tight">
-              the quick fox jumps over
+              {detailSection.heading}
             </h2>
 
-            <p className="text-sm text-[#737373] leading-5">
-              Met minim Mollie non desert Alamo est sit cliquey dolor do met
-              sent. RELIT official consequent door ENIM RELIT Mollie. Excitation
-              venial consequent sent nostrum met.
-            </p>
-
-            <p className="text-sm text-[#737373] leading-5">
-              Met minim Mollie non desert Alamo est sit cliquey dolor do met
-              sent. RELIT official consequent door ENIM RELIT Mollie. Excitation
-              venial consequent sent nostrum met.
-            </p>
-
-            <p className="text-sm text-[#737373] leading-5">
-              Met minim Mollie non desert Alamo est sit cliquey dolor do met
-              sent. RELIT official consequent door ENIM RELIT Mollie. Excitation
-              venial consequent sent nostrum met.
-            </p>
+            {detailSection.paragraphs.map((paragraph, index) => (
+              <p key={index} className="text-sm text-[#737373] leading-5">
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           {/* 3. Sütun: Sağ Liste Grupları */}
@@ -108,10 +83,10 @@ export default function ProductDescriptionTabs() {
             {/* Üst Liste Grubu (4 madde) */}
             <div className="flex flex-col gap-4">
               <h3 className="text-2xl font-bold text-[#252B42] tracking-tight">
-                the quick fox jumps over
+                {detailSection.heading}
               </h3>
               <ul className="flex flex-col gap-2.5">
-                {listGroupOne.map((text, index) => (
+                {detailSection.firstList.map((text, index) => (
                   <li
                     key={index}
                     className="flex items-center gap-4 text-sm font-bold text-[#737373]"
@@ -126,10 +101,10 @@ export default function ProductDescriptionTabs() {
             {/* Alt Liste Grubu (3 madde) */}
             <div className="flex flex-col gap-4">
               <h3 className="text-2xl font-bold text-[#252B42] tracking-tight">
-                the quick fox jumps over
+                {detailSection.heading}
               </h3>
               <ul className="flex flex-col gap-2.5">
-                {listGroupTwo.map((text, index) => (
+                {detailSection.secondList.map((text, index) => (
                   <li
                     key={index}
                     className="flex items-center gap-4 text-sm font-bold text-[#737373]"
@@ -141,7 +116,6 @@ export default function ProductDescriptionTabs() {
               </ul>
             </div>
           </div>
-
         </div>
       </div>
     </section>

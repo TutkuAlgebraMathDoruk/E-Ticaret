@@ -1,40 +1,18 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import banner1 from "../assets/h5-baner-1 1.png";
-import banner2 from "../assets/h5-baner-2 1.png";
-import banner3 from "../assets/h5-baner-3 1.png";
-
-const promoCards = [
-  {
-    id: 1,
-    subtitle: "Your Space",
-    title: "Unique\nLife",
-    linkText: "Explore Items",
-    linkUrl: "/shop",
-    image: banner1,
-  },
-  {
-    id: 2,
-    subtitle: "Ends Today",
-    title: "Elements\nStyle",
-    linkText: "Explore Items",
-    linkUrl: "/shop",
-    image: banner2,
-  },
-  {
-    id: 3,
-    subtitle: "Ends Today",
-    title: "Elements\nStyle",
-    linkText: "Explore Items",
-    linkUrl: "/shop",
-    image: banner3,
-  },
-];
+import { promoCardsData } from "../data/promoCardsData";
 
 export default function PromoCards() {
+  const [cards, setCards] = useState([]);
+
+  useEffect(() => {
+    setCards(promoCardsData);
+  }, []);
+
   return (
     <section className="w-full max-w-[90rem] mx-auto bg-neutral-50 py-12 md:py-0 md:h-[24.5rem] md:max-h-[24.5rem] flex items-center">
       <div className="w-full max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-stretch justify-between gap-6">
-        {promoCards.map((card) => (
+        {cards.map((card) => (
           <article
             key={card.id}
             className="relative flex-1 min-h-[14.5rem] md:h-[14.5rem] bg-white border border-neutral-100 px-8 py-8 flex flex-col justify-center overflow-hidden shadow-sm"
