@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { productDetailData } from "../data/productDetailData";
+import { productsDetailList } from "../data/productDetailData";
 import ProductDetailHero from "../components/ProductDetailHero";
 import ProductDescriptionTabs from "../components/ProductDescriptionTabs";
 import ProductBestsellers from "../components/ProductBestsellers";
@@ -11,14 +11,19 @@ export default function ProductDetailPage() {
   const [product, setProduct] = useState(null);
 
   useEffect(() => {
-    setProduct(productDetailData);
+    const selectedProduct = productId
+      ? productsDetailList.find((item) => item.id === Number(productId))
+      : productsDetailList[0];
+
+    setProduct(selectedProduct || productsDetailList[0]);
+    window.scrollTo(0, 0);
   }, [productId]);
 
   if (!product) return null;
 
   return (
     <div className="w-full">
-      <ProductDetailHero product={product} />
+      <ProductDetailHero key={product.id} product={product} />
       <ProductDescriptionTabs
         detailSection={product.detailSection}
         reviewsCount={product.tabReviewsCount}

@@ -12,19 +12,32 @@ export default function PageContent() {
         <Route exact path="/">
           <HomePage />
         </Route>
+
         <Route exact path="/shop">
           <ShopPage />
         </Route>
-        <Route path="/shop/:productId">
+
+        <Route exact path="/shop/:productId">
           <ProductDetailPage />
         </Route>
-        <Route path="/pages">
+
+        <Route exact path="/product">
           <ProductDetailPage />
         </Route>
-        <Route path="/contact">
+
+        <Route exact path="/product/:productId">
+          <ProductDetailPage />
+        </Route>
+
+        <Route exact path="/pages">
+          <ProductDetailPage />
+        </Route>
+
+        <Route exact path="/contact">
           <ContactPage />
         </Route>
-        <Route path="/team">
+
+        <Route exact path="/team">
           <TeamPage />
         </Route>
       </Switch>
