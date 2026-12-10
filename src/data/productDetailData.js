@@ -45,6 +45,7 @@ export const bestsellerProductsData = [
 ];
 
 // Varsayılan vitrin ürünü (Floating Phone) + Bestseller ürünlerinden türetilen detay listesi
+// Varsayılan vitrin ürünü (Floating Phone) + Bestseller ürünlerinden türetilen detay listesi
 export const productsDetailList = [
   {
     id: 0,
@@ -57,8 +58,9 @@ export const productsDetailList = [
     description:
       "Met minim Mollie non desert Alamo est sit cliquey dolor do met sent. RELIT official consequent door ENIM RELIT Mollie. Excitation venial consequent sent nostrum met.",
     colors: ["#23A6F0", "#2DC071", "#E77C40", "#252B42"],
-    mainImages: [y18, y19],
-    thumbnails: [y19, y20],
+    // Bulanık y19 ve küçük y20 yerine yüksek çözünürlüklü net görseller (y18: sarı koltuk, y27: ahşap/gri sandalye veya y21: oda detayı)
+    mainImages: [y18, y27],
+    thumbnails: [y18, y27],
     detailSection: commonDetailSection,
     bestsellerProducts: bestsellerProductsData,
   },
@@ -73,8 +75,9 @@ export const productsDetailList = [
     description:
       "Met minim Mollie non desert Alamo est sit cliquey dolor do met sent. RELIT official consequent door ENIM RELIT Mollie. Excitation venial consequent sent nostrum met.",
     colors: ["#23A6F0", "#2DC071", "#E77C40", "#252B42"],
+    // Seçilen ürünün kendi net resmi + 2. sırada net sarı koltuk (y18)
     mainImages: [item.image, y18],
-    thumbnails: [item.image, y19],
+    thumbnails: [item.image, y18],
     detailSection: commonDetailSection,
     bestsellerProducts: bestsellerProductsData,
   })),

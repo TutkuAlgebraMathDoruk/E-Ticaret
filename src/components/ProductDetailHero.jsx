@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 export default function ProductDetailHero({ product }) {
+  const history = useHistory();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedColor, setSelectedColor] = useState(
     product?.colors?.[0] || "#23A6F0"
@@ -17,16 +18,30 @@ export default function ProductDetailHero({ product }) {
 
   if (!product) return null;
 
+  const handleSlideChange = (nextIndex) => {
+    if (nextIndex === 1) {
+      if (product.id === 0) {
+        // Sarı koltuktayken 2. resme (y27 ahşap sandalye) geçilirse Modern Wood Chair ($95.00) ürününü aç
+        history.push("/shop/6");
+        return;
+      } else {
+        // Diğer ürünlerdeyken 2. resme (y18 sarı koltuk) geçilirse Floating Phone ($1,139.33) ürününü aç
+        history.push("/shop/0");
+        return;
+      }
+    }
+    setCurrentSlide(nextIndex);
+  };
   const prevSlide = () => {
-    setCurrentSlide((prev) =>
-      prev === 0 ? product.mainImages.length - 1 : prev - 1
-    );
+    const nextIndex =
+      currentSlide === 0 ? product.mainImages.length - 1 : currentSlide - 1;
+    handleSlideChange(nextIndex);
   };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) =>
-      prev === product.mainImages.length - 1 ? 0 : prev + 1
-    );
+    const nextIndex =
+      currentSlide === product.mainImages.length - 1 ? 0 : currentSlide + 1;
+    handleSlideChange(nextIndex);
   };
 
   return (
@@ -81,7 +96,7 @@ export default function ProductDetailHero({ product }) {
                   key={index}
                   type="button"
                   onClick={() =>
-                    setCurrentSlide(
+                    handleSlideChange(
                       index < product.mainImages.length ? index : 0
                     )
                   }
