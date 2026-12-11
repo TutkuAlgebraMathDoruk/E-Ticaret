@@ -4,7 +4,8 @@ import ShopPage from "../pages/ShopPage";
 import ProductDetailPage from "../pages/ProductDetailPage";
 import ContactPage from "../pages/ContactPage";
 import TeamPage from "../pages/TeamPage";
-
+import AboutPage from "../pages/AboutPage";
+import SignUpPage from "../pages/SignUpPage";
 export default function PageContent() {
   return (
     <main className="w-full flex-1">
@@ -40,6 +41,12 @@ export default function PageContent() {
         <Route exact path="/team">
           <TeamPage />
         </Route>
+        <Route exact path="/about">
+       <AboutPage />
+      </Route>
+      <Route exact path="/signup">
+      <SignUpPage />
+      </Route>
       </Switch>
     </main>
   );

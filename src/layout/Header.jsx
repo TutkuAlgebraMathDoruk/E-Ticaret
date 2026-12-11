@@ -128,6 +128,25 @@ export default function Header() {
             <Link to="/team" onClick={() => setIsMenuOpen(false)} className="hover:text-slate-800">
               Team
             </Link>
+
+            <div className="flex items-center gap-2 pt-2 text-xl font-semibold text-sky-500">
+              <User className="w-5 h-5" />
+              <Link
+                to="/login"
+                onClick={() => setIsMenuOpen(false)}
+                className="hover:text-sky-600 hover:underline"
+              >
+                Login
+              </Link>
+              <span>/</span>
+              <Link
+                to="/signup"
+                onClick={() => setIsMenuOpen(false)}
+                className="hover:text-sky-600 hover:underline"
+              >
+                Register
+              </Link>
+            </div>
           </nav>
         )}
 
@@ -161,10 +180,16 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-5 text-sky-500 text-sm font-semibold">
-          <Link to="/login" className="flex items-center gap-1.5 hover:text-sky-600">
+          <div className="flex items-center gap-1.5">
             <User className="w-4 h-4" />
-            <span>Login / Register</span>
-          </Link>
+            <Link to="/login" className="hover:text-sky-600 hover:underline">
+              Login
+            </Link>
+            <span>/</span>
+            <Link to="/signup" className="hover:text-sky-600 hover:underline">
+              Register
+            </Link>
+          </div>
           <button type="button" aria-label="Ara" className="hover:text-sky-600">
             <Search className="w-4 h-4" />
           </button>
